@@ -543,6 +543,13 @@
                   -%}
                   {% if product.handle == 'shop-petzeen-organic-dog-shampoo-300ml' %}
                     {% render 'pz-delivery' %}
+                    {% if shop.enabled_payment_types.size > 0 %}
+                      <ul class="pz-payments" aria-label="Accepted payment methods" role="list">
+                        {% for payment in shop.enabled_payment_types %}
+                          <li>{{ payment | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
                   {% endif %}
                 {%- when 'rating' -%}
                   {%- if product.metafields.reviews.rating.value != blank -%}
@@ -797,6 +804,9 @@
     </div>
   </product-component>
 </product-info>
+{% if pz_shampoo %}
+  {% render 'pz-routine', festive: pz_season %}
+{% endif %}
 
 {% schema %}
 {

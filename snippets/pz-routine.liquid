@@ -1,0 +1,79 @@
+{% doc %}
+  Shampoo care information and seasonal photography.
+  @param {boolean} festive - Whether to show the New Year treatment.
+{% enddoc %}
+<div class="pz-story">
+  <section class="pz-facts" aria-label="Bottle details">
+    <div>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M18 4h11l3 2M20 4v6m-5 5v-5h10v5M13 16h14q3 0 3 4v14q0 2-3 2H13q-3 0-3-2V20q0-4 3-4Z"/><path d="M20 21q-8 9 0 10 8-1 0-10Z"/></svg>
+      <div><h3>300 ml bottle</h3><p>One bottle in each pack.</p></div>
+    </div>
+    <div>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10h22L34 14M17 10v8m-6 5v-5h12v5M7 35V24h20v11M17 2v4m-4-3 4 4 4-4M34 20q-7 9 0 9 7 0 0-9Z"/></svg>
+      <div><h3>One-handed pump</h3><p>Keep a hand free to steady your dog.</p></div>
+    </div>
+    <div>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="7" cy="17" rx="3" ry="5"/><ellipse cx="15" cy="10" rx="3" ry="5"/><ellipse cx="25" cy="10" rx="3" ry="5"/><ellipse cx="33" cy="17" rx="3" ry="5"/><path d="M20 18C14 18 4 31 11 34c3 2 6-1 9-1s6 3 9 1c7-3-3-16-9-16Z"/></svg>
+      <div><h3>For dogs</h3><p>Check the label for age guidance.</p></div>
+    </div>
+  </section>
+  <section class="pz-bath" id="pz-routine">
+    <div class="pz-story-inner">
+      <div class="pz-story-photo">
+        {% if festive %}
+          <img
+  class="pz-photo"
+  src="{{ 'pz-newyear-760.webp' | asset_url }}"
+  srcset="{{ 'pz-newyear-480.webp' | asset_url }} 480w, {{ 'pz-newyear-760.webp' | asset_url }} 760w, {{ 'pz-newyear-1100.webp' | asset_url }} 1100w"
+  sizes="(min-width: 1200px) 505px, (min-width: 750px) 43vw, min(90vw, 420px)"
+  width="1100" height="1100"
+  loading="lazy"
+  alt="Golden retriever in a pink bandana beneath golden stars"
+>
+        {% else %}
+          <img
+  class="pz-photo"
+  src="{{ 'pz-bubbles-760.webp' | asset_url }}"
+  srcset="{{ 'pz-bubbles-480.webp' | asset_url }} 480w, {{ 'pz-bubbles-760.webp' | asset_url }} 760w, {{ 'pz-bubbles-1100.webp' | asset_url }} 1100w"
+  sizes="(min-width: 1200px) 505px, (min-width: 750px) 43vw, min(90vw, 420px)"
+  width="1100" height="1100"
+  loading="lazy"
+  alt="Cockapoo with bubbles on its head at bath time"
+>
+        {% endif %}
+      </div>
+      <div>
+        <span class="pz-kicker">{% if festive %}✦ New Year bath guide{% else %}Bath guide{% endif %}</span>
+        <h2>{% if festive %}Fresh start. Muddy walks welcome.{% else %}From muddy paws to towel time.{% endif %}</h2>
+        <ol>
+          <li><strong>Get ready.</strong> Put a towel within reach and stand the pump bottle on a steady surface.</li>
+          <li><strong>Wet the coat.</strong> Use lukewarm water and keep the face dry.</li>
+          <li><strong>Work up a lather.</strong> Follow the label directions and avoid the eyes and ears.</li>
+          <li><strong>Rinse and towel dry.</strong> Rinse until the water runs clear, then pat the coat dry.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="pz-answers">
+    <div>
+      <span class="pz-kicker">Before you order</span>
+      <h2>Questions about the shampoo?</h2>
+      <a href="{{ routes.root_url }}#ContactForm">Ask shopPetzenn &rarr;</a>
+    </div>
+    <div>
+      <details><summary>What comes in my order?</summary><p>Each unit is one 300 ml pump bottle of Shop Petzeen Organic Dog Shampoo. The photos show the same product in different settings.</p></details>
+      <details><summary>Can I use it on a puppy?</summary><p>Check the bottle for a minimum age. If you are unsure, contact us with your puppy’s age before using the shampoo.</p></details>
+      <details><summary>Where can I check the ingredients?</summary>
+        {% if product.metafields.custom.ingredients.value != blank %}
+          <div class="rte">{{ product.metafields.custom.ingredients | metafield_tag }}</div>
+        {% else %}
+          <p>Check the label or <a href="{{ routes.root_url }}#ContactForm">request the ingredient list</a> before ordering if your dog has a sensitivity.</p>
+        {% endif %}
+      </details>
+      <details><summary>Is delivery included?</summary><p>No. Delivery is calculated separately at checkout. You can review the cost before paying.</p></details>
+      {% if shop.refund_policy.body != blank %}
+        <details><summary>How do returns work?</summary><p>Check our <a href="{{ shop.refund_policy.url }}">returns policy</a> for eligibility and instructions.</p></details>
+      {% endif %}
+    </div>
+  </section>
+</div>
