@@ -12,7 +12,10 @@
       <span class="pz-label">shopPetzenn &middot; Dog care</span>
       <h2>{{ section.settings.pz_title | escape }}</h2>
       <p>{{ section.settings.pz_intro | escape }}</p>
-      <a class="pz-link" href="#pz-guide">Explore the bath guide &darr;</a>
+      <div class="pz-actions">
+        <a class="pz-link" href="{{ routes.root_url }}#pz-guide">Bath guide &darr;</a>
+        <a href="{{ routes.root_url }}#ContactForm">Ask us a question</a>
+      </div>
       {% if request.design_mode %}<p>Select a product in Featured product to enable shopping and replace this illustration.</p>{% endif %}
     </div>
   </section>
@@ -429,6 +432,12 @@
                     product_form_id: product_form_id,
                     section_id: section.id
                   -%}
+                {%- when 'pz_details' -%}
+                  {% unless placeholder %}
+                    <div {{ block.shopify_attributes }}>
+                      {% render 'pz-product-details', product: product %}
+                    </div>
+                  {% endunless %}
                 {%- when 'custom_liquid' -%}
                   {{ block.settings.custom_liquid }}
                 {%- when 'rating' -%}
@@ -529,6 +538,7 @@
     "groups": ["header", "footer"]
   },
   "blocks": [
+    {"type":"pz_details","name":"Product care details","limit":1,"settings":[]},
     {
       "type": "@app"
     },

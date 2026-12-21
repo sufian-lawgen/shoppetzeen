@@ -9,9 +9,10 @@
     assign loading = 'eager'
   endif
 -%}
-<div class="pz-band pz-{{ mode }}"{% if mode == 'guide' %} id="pz-guide"{% endif %}>
+<div class="pz-band pz-{{ mode }}"{% if mode == 'guide' %} id="pz-guide"{% elsif mode == 'faq' %} id="pz-faq"{% endif %}>
   <div class="pz">
     <div class="pz-copy">
+      {% if cfg.kicker != blank %}<span class="pz-kicker">{{ cfg.kicker | escape }}</span>{% endif %}
       {% if cfg.heading != blank %}<h2>{{ cfg.heading | escape }}</h2>{% endif %}
       {% if cfg.intro != blank %}<p>{{ cfg.intro | escape }}</p>{% endif %}
       {% if mode == 'guide' %}<ol>{% endif %}
@@ -47,6 +48,7 @@
   "name": "Petzenn care",
   "tag": "section",
   "settings": [
+    {"type":"text","id":"kicker","label":"Eyebrow"},
     {
       "type": "select",
       "id": "mode",

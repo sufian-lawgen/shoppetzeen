@@ -205,7 +205,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          {% render 'pz-wordmark', brand: section.settings.pz_brand %}
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -248,7 +248,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          {% render 'pz-wordmark', brand: section.settings.pz_brand %}
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -504,6 +504,7 @@
   "class": "section-header",
   "max_blocks": 3,
   "settings": [
+    {"type":"text","id":"pz_brand","label":"Brand name when no logo is set"},
     {
       "type": "select",
       "id": "logo_position",

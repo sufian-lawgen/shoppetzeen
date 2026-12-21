@@ -5,12 +5,14 @@
       "settings": {
         "pz_showcase": true,
         "pz_title": "Dog shampoo",
-        "pz_intro": "A little less mud, a little more cuddle time. Get ready for your next bath day together.",
+        "pz_intro": "From muddy walks to the post-bath zoomies, make wash day a little easier with our four-step guide.",
         "pz_gallery": true,
         "secondary_background": false,
         "media_size": "medium",
         "padding_top": 44,
-        "padding_bottom": 44
+        "padding_bottom": 44,
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "show"
       },
       "blocks": {
         "title": {
@@ -34,6 +36,10 @@
           "settings": {
             "show_dynamic_checkout": true
           }
+        },
+        "care_details": {
+          "type": "pz_details",
+          "settings": {}
         }
       },
       "block_order": [
@@ -41,7 +47,8 @@
         "price",
         "variant_picker",
         "quantity_selector",
-        "buy_buttons"
+        "buy_buttons",
+        "care_details"
       ]
     },
     "care": {
@@ -50,7 +57,8 @@
       "settings": {
         "mode": "benefits",
         "heading": "Before the bubbles",
-        "intro": ""
+        "intro": "",
+        "kicker": "Bath day basics"
       },
       "blocks": {
         "entry0": {
@@ -86,8 +94,9 @@
       "disabled": false,
       "settings": {
         "mode": "guide",
-        "heading": "Four steps to a fresh coat",
-        "intro": ""
+        "heading": "A fresh coat in four steps",
+        "intro": "",
+        "kicker": "The bath guide"
       },
       "blocks": {
         "entry0": {
@@ -162,7 +171,10 @@
       "settings": {
         "mode": "faq",
         "heading": "Frequently asked questions",
-        "intro": ""
+        "intro": "",
+        "kicker": "Good to know",
+        "button": "Ask a question",
+        "url": "/#ContactForm"
       },
       "blocks": {
         "entry0": {

@@ -1,0 +1,74 @@
+:root {
+  --pz-ink: #22243a;
+  --pz-rose: #a3375a;
+  --pz-pink: #ffa8c1;
+  --pz-display: 'PZ Fredoka', 'Trebuchet MS', sans-serif;
+}
+html { scroll-padding-top: 12rem; }
+.pz-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .22em;
+  font: 700 clamp(1.85rem, 2.3vw, 3rem)/1 var(--pz-display);
+  letter-spacing: -.035em;
+  color: var(--pz-ink);
+}
+.pz-logo svg { width: 1.2em; height: auto; color: var(--pz-rose); transform: rotate(-14deg); }
+body .announcement-bar-section .utility-bar { background: #eaf7fc; }
+body .header-wrapper { border: 0; }
+body .footer { background: #faf3fa; border: 0; }
+body .footer-block__heading,
+body .drawer__heading,
+body .cart__title,
+body .product__title h1,
+body .collection-hero__title,
+body .main-page-title {
+  font-family: var(--pz-display);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+body .product__title h1 { font-size: clamp(3.2rem,4vw,5.2rem); line-height: 1.05; }
+body .product-form__submit,
+body .cart__checkout-button,
+body .contact .button {
+  --color-button: 255,168,193;
+  --color-button-text: 34,36,58;
+  --buttons-border-opacity: 0;
+  --buttons-radius: 30px;
+  --buttons-radius-outset: 30px;
+  font-weight: 700;
+}
+.product .product-media-container, .product .thumbnail { border-radius: 1.8rem; }
+.product .product-media-container .media { border-radius: inherit; }
+body .product__info-container .pz-info { margin: 0; border-bottom: 1px solid #dedde5; }
+.pz-info summary { font-weight: 700; padding: 1.5rem 0; display: flex; justify-content: space-between; }
+.pz-info summary::after { content: '+'; color: var(--pz-rose); }
+.pz-info[open] summary::after { content: '−'; }
+.pz-info > div { padding-bottom: 1.8rem; overflow-wrap: anywhere; }
+.pz-info a { display: block; padding: 1rem 0; color: var(--pz-rose); }
+.pz-kicker, .pz-preview .pz-label {
+  display: inline-block;
+  font: 700 1.25rem/1.4 var(--font-body-family, sans-serif);
+  color: var(--pz-rose);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: 1.3rem;
+}
+body .pz-band h2, body .pz-preview h2, body .featured-product .product__title, body .contact .title {
+  font-family: var(--pz-display);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  text-transform: none;
+}
+.pz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.2rem; }
+.pz-actions a:not(.pz-link) { color: var(--pz-ink); text-underline-offset: .35em; padding: 1rem 0; }
+.pz :focus-visible,.pz-info :focus-visible { outline: 3px solid #80314f; outline-offset: 3px; }
+@media (max-width: 749px) {
+  .pz-actions { justify-content: center; }
+  body .header .pz-logo { font-size: clamp(1.5rem,4.5vw,2rem); }
+  .header .pz-logo svg { width: 1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pz *, .pz *::before, .pz *::after { animation: none; transition: none; }
+}

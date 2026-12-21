@@ -1,0 +1,21 @@
+{% comment %}Optional plain text product metafields. Never substitute sample values.{% endcomment %}
+{% assign keys = 'ingredients,how_to_use,care_notes' | split: ',' %}
+{% assign headings = 'Ingredients|How to use|Care notes' | split: '|' %}
+{% for key in keys %}
+  {% assign field = product.metafields.custom[key] %}
+  {% if field.value != blank %}
+    <details class="pz-info">
+      <summary>{{ headings[forloop.index0] | escape }}</summary>
+      <div class="rte">{{ field | metafield_tag }}</div>
+    </details>
+  {% endif %}
+{% endfor %}
+{% if shop.shipping_policy.body != blank or shop.refund_policy.body != blank %}
+  <details class="pz-info">
+    <summary>Delivery &amp; returns</summary>
+    <div>
+      {% if shop.shipping_policy.body != blank %}<a href="{{ shop.shipping_policy.url }}">Delivery information</a>{% endif %}
+      {% if shop.refund_policy.body != blank %}<a href="{{ shop.refund_policy.url }}">Returns policy</a>{% endif %}
+    </div>
+  </details>
+{% endif %}
