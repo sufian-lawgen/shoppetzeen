@@ -1,0 +1,32 @@
+{% comment %}Decorative artwork for the unconfigured shampoo and care guide.{% endcomment %}
+<svg viewBox="0 0 360 360" aria-hidden="true" class="pz-art" fill="none" stroke="#232337" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="180" cy="317" rx="119" ry="11" fill="#27233b" stroke="none" opacity=".09"/>
+  {% if bottle %}
+  <g transform="rotate(-13 180 180)">
+    <path fill="#fff" d="M168 75V40h-32V28h85l20 13-6 8-22-9h-23v35z"/>
+    <rect x="148" y="61" width="62" height="34" rx="7" fill="#fff"/>
+    <rect x="103" y="89" width="154" height="224" rx="33" fill="#fff"/>
+    <path d="M104 125h152v149H104z" fill="#ffadc2"/>
+    <path d="M118 113v154" stroke="white" opacity=".5" stroke-width="9"/>
+    <text x="180" y="155" fill="#292237" stroke="none" font-size="21" font-family="sans-serif" font-weight="900" text-anchor="middle">Petzenn</text>
+    <g transform="translate(88 130) scale(.51)">
+  {% else %}
+    <path d="M278 244V65Q278 18 230 28L207 40" stroke-width="11"/>
+    <path fill="#fff" d="M160 68q28-82 87-26z"/>
+    <path stroke="#439fa8" d="m168 84-6 16m32-21-3 16m29-24 3 18"/>
+    <g>
+  {% endif %}
+  <path fill="#fff2d9" d="M97 234q-19-126 83-126t83 126q-65 73-166 0Z"/>
+  <path fill="#c68551" d="M137 119q-49-19-72 55t45 29zM223 119q49-19 72 55t-45 29z"/>
+  <g fill="#282333"><circle cx="148" cy="178" r="6"/><circle cx="212" cy="178" r="6"/><path d="M167 196q13-8 26 0l-13 11z"/></g>
+  <path fill="#fd94ab" d="M166 218q14 52 28 0z"/><path d="M155 213q12 14 25-6 13 20 25 6"/>
+  <path stroke="#ffa5ae" stroke-width="9" d="M130 199h9m82 0h9"/>
+  </g>
+  {% if bottle %}</g>{% else %}
+  <path fill="#ffa7bb" d="M56 247h248q-10 64-75 64h-98q-65 0-75-64Z"/>
+  <rect fill="white" x="43" y="236" width="274" height="20" rx="10"/>
+  <path fill="#fff" d="M112 240a17 17 0 0134 0v8h-34zM214 240a17 17 0 0134 0v8h-34zM134 123q-12-22 14-23 17-40 39-10 32-7 26 29z"/>
+  {% endif %}
+  <g fill="#fff"><circle cx="66" cy="100" r="15"/><circle cx="84" cy="66" r="6"/><circle cx="310" cy="120" r="9"/></g>
+  <path fill="#ffcf63" d="m54 175 7 16 15 7-15 6-7 17-6-17-15-6 15-7zM297 37l6 15 13 5-13 6-6 15-6-15-13-6 13-5z"/>
+</svg>

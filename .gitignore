@@ -1,0 +1,5 @@
+.local/
+.env*
+*.log
+.shopify/
+node_modules/

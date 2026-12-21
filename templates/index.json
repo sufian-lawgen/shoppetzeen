@@ -1,0 +1,206 @@
+{
+  "sections": {
+    "shampoo": {
+      "type": "featured-product",
+      "settings": {
+        "pz_showcase": true,
+        "pz_title": "Dog shampoo",
+        "pz_intro": "A little less mud, a little more cuddle time. Get ready for your next bath day together.",
+        "pz_gallery": true,
+        "secondary_background": false,
+        "media_size": "medium",
+        "padding_top": 44,
+        "padding_bottom": 44
+      },
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons"
+      ]
+    },
+    "care": {
+      "type": "pz-care",
+      "disabled": false,
+      "settings": {
+        "mode": "benefits",
+        "heading": "Before the bubbles",
+        "intro": ""
+      },
+      "blocks": {
+        "entry0": {
+          "type": "item",
+          "settings": {
+            "title": "Get everything ready",
+            "body": "Keep a towel, shampoo and a jug within reach so you can stay beside your dog."
+          }
+        },
+        "entry1": {
+          "type": "item",
+          "settings": {
+            "title": "Make the bath feel familiar",
+            "body": "Let your dog explore the bath at their own pace. A non-slip mat gives their paws a steady footing."
+          }
+        },
+        "entry2": {
+          "type": "item",
+          "settings": {
+            "title": "Check the label",
+            "body": "Read the directions on your bottle before you start, including any age or coat restrictions."
+          }
+        }
+      },
+      "block_order": [
+        "entry0",
+        "entry1",
+        "entry2"
+      ]
+    },
+    "guide": {
+      "type": "pz-care",
+      "disabled": false,
+      "settings": {
+        "mode": "guide",
+        "heading": "Four steps to a fresh coat",
+        "intro": ""
+      },
+      "blocks": {
+        "entry0": {
+          "type": "item",
+          "settings": {
+            "title": "Wet the coat",
+            "body": "Use lukewarm water and keep the face dry."
+          }
+        },
+        "entry1": {
+          "type": "item",
+          "settings": {
+            "title": "Work in the shampoo",
+            "body": "Follow the bottle directions and avoid the eyes and ears."
+          }
+        },
+        "entry2": {
+          "type": "item",
+          "settings": {
+            "title": "Rinse thoroughly",
+            "body": "Rinse until the water runs clear."
+          }
+        },
+        "entry3": {
+          "type": "item",
+          "settings": {
+            "title": "Towel dry",
+            "body": "Pat the coat dry with a soft towel."
+          }
+        }
+      },
+      "block_order": [
+        "entry0",
+        "entry1",
+        "entry2",
+        "entry3"
+      ]
+    },
+    "offer": {
+      "type": "pz-care",
+      "disabled": true,
+      "settings": {
+        "mode": "offer",
+        "heading": "Bath day offers",
+        "intro": ""
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "reviews": {
+      "type": "pz-care",
+      "disabled": true,
+      "settings": {
+        "mode": "reviews",
+        "heading": "What pet parents say",
+        "intro": ""
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Let’s talk about your pet’s care",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "faq": {
+      "type": "pz-care",
+      "disabled": false,
+      "settings": {
+        "mode": "faq",
+        "heading": "Frequently asked questions",
+        "intro": ""
+      },
+      "blocks": {
+        "entry0": {
+          "type": "item",
+          "settings": {
+            "title": "Can I use this shampoo on a puppy?",
+            "body": "Check the minimum age on the bottle. If you are unsure, send us the product name and your puppy’s age before use."
+          }
+        },
+        "entry1": {
+          "type": "item",
+          "settings": {
+            "title": "How much shampoo should I use?",
+            "body": "Follow the amount and dilution instructions on your bottle."
+          }
+        },
+        "entry2": {
+          "type": "item",
+          "settings": {
+            "title": "Where can I ask about my order?",
+            "body": "Use the form above and include your order number. Please leave out payment details."
+          }
+        }
+      },
+      "block_order": [
+        "entry0",
+        "entry1",
+        "entry2"
+      ]
+    }
+  },
+  "order": [
+    "shampoo",
+    "care",
+    "guide",
+    "offer",
+    "reviews",
+    "contact",
+    "faq"
+  ]
+}

@@ -1,0 +1,17 @@
+body .announcement-bar-section .utility-bar{background:#eaf7fc}
+body .header-wrapper{border:0}
+body .header__heading-link .h2{font-weight:900;letter-spacing:-.06em}
+body .footer{background:#faf3fa;border:0}
+body .pz-preview,.featured-product .product__info-wrapper,.contact{--buttons-radius:32px;--buttons-radius-outset:32px;--color-button:255,162,188;--color-button-text:42,22,43;--buttons-border-opacity:0}
+.pz-preview{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;width:min(1080px,90%);margin:4rem auto 7rem}
+.pz-preview>div:first-child{background:#f5f2f0;border-radius:32px}
+.pz-preview svg{display:block;width:100%}
+.pz-label{font-size:1.3rem;font-weight:700;color:#903351}
+.pz-preview h2,.featured-product .product__title,.contact .title{font:900 clamp(3rem,4vw,5.2rem)/1.05 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;letter-spacing:-.045em;text-transform:uppercase;color:#212032;margin:1.5rem 0}
+.pz-preview p{max-width:42ch;margin-bottom:2.8rem}
+.featured-product .product-media-container,.featured-product .thumbnail{border-radius:20px;overflow:hidden}
+.featured-product .price{font-size:2.5rem;font-weight:bold}
+body .contact.page-width{background:#ececfe;border-radius:28px;max-width:100rem;width:90%;padding-inline:5%;margin-block:6rem;--inputs-radius:24px;--inputs-radius-outset:24px;--inputs-border-opacity:0}
+.contact .title,.contact .contact__button{text-align:center}
+.contact .title{font-size:clamp(2.4rem,3vw,3.8rem)}
+@media(max-width:749px){.pz-preview{grid-template-columns:1fr;gap:2rem;margin:2rem auto 4rem}.pz-preview svg{max-height:38svh}.pz-preview .pz-link{width:100%}}

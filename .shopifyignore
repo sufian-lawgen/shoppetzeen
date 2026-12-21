@@ -1,0 +1,7 @@
+.local/**
+.git/**
+.changeset/**
+.gitignore
+AGENTS.md
+.env*
+node_modules/**

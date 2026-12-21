@@ -1,0 +1,126 @@
+{{ 'pz-care.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign cfg = section.settings
+  assign mode = cfg.mode
+  assign loading = 'lazy'
+  if section.index == 1
+    assign loading = 'eager'
+  endif
+-%}
+<div class="pz-band pz-{{ mode }}"{% if mode == 'guide' %} id="pz-guide"{% endif %}>
+  <div class="pz">
+    <div class="pz-copy">
+      {% if cfg.heading != blank %}<h2>{{ cfg.heading | escape }}</h2>{% endif %}
+      {% if cfg.intro != blank %}<p>{{ cfg.intro | escape }}</p>{% endif %}
+      {% if mode == 'guide' %}<ol>{% endif %}
+      {% for block in section.blocks %}
+        {% case mode %}
+          {% when 'faq', 'benefits' %}
+            <details {{ block.shopify_attributes }} {% if forloop.first and mode == 'benefits' %}open{% endif %}>
+              <summary>{{ block.settings.title | escape }}</summary>
+              <p>{{ block.settings.body | escape | newline_to_br }}</p>
+            </details>
+          {% when 'guide' %}
+            <li {{ block.shopify_attributes }}><strong>{{ block.settings.title | escape }}</strong><p>{{ block.settings.body | escape }}</p></li>
+          {% else %}
+            <figure {{ block.shopify_attributes }}><blockquote>{{ block.settings.body | escape }}</blockquote><figcaption>{{ block.settings.title | escape }}</figcaption></figure>
+        {% endcase %}
+      {% endfor %}
+      {% if mode == 'guide' %}</ol>{% endif %}
+      {% if cfg.button != blank and cfg.url != blank %}<a class="pz-link" href="{{ cfg.url | escape }}">{{ cfg.button | escape }}</a>{% endif %}
+    </div>
+    {% if cfg.image != blank %}
+      {{ cfg.image | image_url: width: 1320 | image_tag: widths: '320, 480, 660, 880, 1080, 1320', sizes: '(min-width: 1100px) 500px, (min-width: 750px) 44vw, 90vw', loading: loading }}
+    {% elsif mode == 'guide' %}
+      {% render 'pz-art', bottle: false %}
+    {% elsif mode == 'benefits' %}
+      {% render 'pz-companion' %}
+    {% elsif mode == 'offer' %}
+      {% render 'pz-art', bottle: true %}
+    {% endif %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Petzenn care",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "benefits",
+          "label": "BENEFITS"
+        },
+        {
+          "value": "guide",
+          "label": "GUIDE"
+        },
+        {
+          "value": "offer",
+          "label": "OFFER"
+        },
+        {
+          "value": "reviews",
+          "label": "REVIEWS"
+        },
+        {
+          "value": "faq",
+          "label": "FAQ"
+        }
+      ],
+      "default": "benefits"
+    },
+    {
+      "id": "heading",
+      "label": "Heading",
+      "type": "text"
+    },
+    {
+      "id": "intro",
+      "label": "Introduction",
+      "type": "textarea"
+    },
+    {
+      "id": "image",
+      "label": "Photo or illustration",
+      "type": "image_picker"
+    },
+    {
+      "id": "button",
+      "label": "Link label",
+      "type": "text"
+    },
+    {
+      "id": "url",
+      "label": "Link destination",
+      "type": "url"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Entry",
+      "settings": [
+        {
+          "id": "title",
+          "label": "Title or reviewer",
+          "type": "text"
+        },
+        {
+          "id": "body",
+          "label": "Details",
+          "type": "textarea"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Petzenn care"
+    }
+  ]
+}
+{% endschema %}
