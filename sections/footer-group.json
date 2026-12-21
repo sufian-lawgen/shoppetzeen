@@ -16,7 +16,7 @@
       "settings": {
         "color_scheme": "scheme-1",
         "newsletter_enable": true,
-        "newsletter_heading": "Bath tips in your inbox",
+        "newsletter_heading": "Join the bath club",
         "enable_follow_on_shop": false,
         "show_social": true,
         "enable_country_selector": true,
@@ -24,27 +24,35 @@
         "payment_enable": true,
         "show_policy": true,
         "margin_top": 0,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 56,
+        "padding_bottom": 24
       },
       "blocks": {
         "intro": {
           "type": "text",
           "settings": {
             "heading": "shopPetzenn",
-            "subtext": "<p>Practical care for the dog who always finds the muddiest puddle.</p>"
+            "subtext": "<p>For muddy walks, bubbly baths and the cuddles that follow.</p>"
           }
         },
         "support": {
           "type": "text",
           "settings": {
             "heading": "Care & support",
-            "subtext": "<p><a href=\"/#pz-guide\">Bath guide</a></p><p><a href=\"/#pz-faq\">Frequently asked questions</a></p><p><a href=\"/#ContactForm\">Contact us</a></p>"
+            "subtext": "<p><a href=\"/#pz-guide\">Bath guide</a></p><p><a href=\"/#pz-faq\">FAQs</a></p><p><a href=\"/#ContactForm\">Contact us</a></p>"
+          }
+        },
+        "shop": {
+          "type": "text",
+          "settings": {
+            "heading": "Explore",
+            "subtext": "<p><a href=\"/collections/all\">Shop all</a></p><p><a href=\"/search\">Search</a></p><p><a href=\"/cart\">Your basket</a></p>"
           }
         }
       },
       "block_order": [
         "intro",
+        "shop",
         "support"
       ]
     }
