@@ -192,3 +192,18 @@ body .menu-drawer .menu-drawer__menu-item:hover { background: #dbf2ee; color: #1
   body .header--mobile-center { grid-template-columns: auto 1fr auto; gap: .2rem; padding-inline: .8rem; }
   body .header .pz-logo { font-size: 1.55rem; }
 }
+
+body .contact.page-width:has(.pz-contact-note) {
+  background:radial-gradient(circle at 0 0,#ffccde 0 8%,transparent 8.1%),radial-gradient(circle at 100% 100%,#bdebe4 0 11%,transparent 11.1%),#f1edfc;
+  width:min(92%,98rem);
+  border-radius:3.4rem;
+  margin-block:5rem;
+  padding-inline:clamp(1.7rem,5vw,7rem);
+  --inputs-border-opacity:.12;
+  --inputs-radius:18px;
+  --inputs-radius-outset:18px;
+}
+.contact .pz-contact-note { text-align:center; max-width:55ch; margin:0 auto 3rem; line-height:1.6; }
+.contact:has(.pz-contact-note) .contact__button { text-align:center; margin-top:2.4rem; }
+body .contact:has(.pz-contact-note) .button { --color-button:40,37,65; --color-button-text:255,255,255; }
+body .contact:has(.pz-contact-note) .button:hover { --color-button:137,42,80; }

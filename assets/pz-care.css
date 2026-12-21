@@ -55,7 +55,7 @@
 .pz-guide li p { margin: 0; }
 .pz-bath-art { position: absolute; width: 34%; left: 33%; bottom: 0; height: calc(100% - 12rem); display: flex; align-items: center; }
 .pz-bath-art :is(img,svg) { max-height: 100%; object-fit: contain; }
-.pz-benefits .pz-art { padding: 5%; background: #fff2d6; border-radius: 49% 51% 43% 57%; }
+
 .pz-faq .pz-kicker { display: block; text-align: center; }
 .pz-faq .pz-link { margin: 3rem auto 0; display: flex; width: fit-content; }
 .pz-band details summary::after { display: grid; flex: 0 0 3rem; height: 3rem; place-items: center; border-radius: 50%; background: #ffedf3; }
@@ -72,4 +72,15 @@
   .pz-guide li { position: relative; padding-left: 5rem; margin-top: 2.5rem; }
   .pz-step { position: absolute; top: 0; left: 0; }
   .pz-guide strong { font-size: 2rem; }
+}
+
+.pz-benefits .pz-photo {
+  border-radius: 12% 36% 12% 12%;
+  box-shadow: -.9rem 1rem 0 #ceefe9;
+}
+.pz-faq .pz-copy { text-align:left; }
+.pz-faq .pz-copy details { border:1px solid #e7e2ec; padding:0 2rem; border-radius:1.8rem; margin:1.2rem 0; }
+.pz-faq .pz-copy details[open] { background:#fff8ee; border-color:#f6dbbc; }
+@media(max-width:749px){
+  .pz-benefits .pz-photo { grid-row:1; width:94%; max-width:42rem; margin-bottom:1.5rem; }
 }

@@ -42,7 +42,15 @@
     {% elsif mode == 'guide' %}
       {% render 'pz-art', bottle: false %}
     {% elsif mode == 'benefits' %}
-      {% render 'pz-companion' %}
+      <img
+  class="pz-photo"
+  src="{{ 'pz-towels-760.webp' | asset_url }}"
+  srcset="{{ 'pz-towels-480.webp' | asset_url }} 480w, {{ 'pz-towels-760.webp' | asset_url }} 760w, {{ 'pz-towels-1100.webp' | asset_url }} 1100w"
+  sizes="(min-width: 1200px) 505px, (min-width: 750px) 43vw, min(90vw, 420px)"
+  width="1100" height="1100"
+  loading="lazy"
+  alt="Beagle resting on mint and yellow towels beside a grooming brush"
+>
     {% elsif mode == 'offer' %}
       {% render 'pz-art', bottle: true %}
     {% endif %}

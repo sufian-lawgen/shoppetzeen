@@ -23,6 +23,9 @@
     {%- else -%}
       <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
     {%- endif -%}
+    {% if section.settings.pz_topics %}
+      <p class="pz-contact-note">Ask about bath time or an order. For order questions, include your order number so we can help.</p>
+    {% endif %}
     {%- liquid
       assign contact_form_class = 'isolate'
       if settings.animations_reveal_on_scroll
