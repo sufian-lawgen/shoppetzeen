@@ -1,4 +1,6 @@
-{{ 'pz-care.css' | asset_url | stylesheet_tag }}
+{% unless request.page_type == 'index' %}
+  {{ 'pz-care.css' | asset_url | stylesheet_tag }}
+{% endunless %}
 {%- liquid
   assign cfg = section.settings
   assign mode = cfg.mode
