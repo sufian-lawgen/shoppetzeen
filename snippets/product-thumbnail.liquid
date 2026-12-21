@@ -24,9 +24,11 @@
   assign priority = 'auto'
   assign lazy = 'lazy'
   if lazy_load == false
-    assign lazy = 'eager'
-    if section.index == 1
-      assign priority = 'high'
+    if section.index == 1 or section.index == null
+      assign lazy = 'eager'
+      if section.index == 1
+        assign priority = 'high'
+      endif
     endif
   endif
 

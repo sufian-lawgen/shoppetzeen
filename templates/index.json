@@ -162,7 +162,8 @@
       "settings": {
         "heading": "Let’s talk about your pet’s care",
         "padding_top": 48,
-        "padding_bottom": 48
+        "padding_bottom": 48,
+        "pz_topics": true
       }
     },
     "faq": {

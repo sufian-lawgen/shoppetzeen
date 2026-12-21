@@ -72,3 +72,38 @@ body .pz-band h2, body .pz-preview h2, body .featured-product .product__title, b
   html { scroll-behavior: auto; }
   .pz *, .pz *::before, .pz *::after { animation: none; transition: none; }
 }
+
+body .header__menu-item, body .menu-drawer__menu-item, body .button,
+body .pz-band summary, body .pz-link, body .pz-info summary {
+  font-family: var(--pz-display);
+  font-weight: 700;
+  letter-spacing: .005em;
+}
+body .header__menu-item { font-size: 1.6rem; }
+body .pz-band summary { font-size: clamp(1.75rem,1.6vw,2rem); }
+body .pz-preview h2 { font-size: clamp(3.8rem,5.2vw,6.6rem); }
+body .pz-band h2, body .pz-preview h2, body .product__title h1 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.pz p, .pz-info .rte, .product__description {
+  font-size: clamp(1.6rem,1.2vw,1.8rem);
+  line-height: 1.65;
+  letter-spacing: .01em;
+}
+body .contact .field__input { font-size: 1.6rem; }
+body .contact select.pz-topic {
+  appearance: auto;
+  padding: 2.3rem 1.8rem .65rem;
+  min-height: 5.6rem;
+  cursor: pointer;
+}
+body .contact .pz-topic + label { font-size: 1.15rem; top: .45rem; left: 2rem; }
+body .contact .text-area { min-height: 13rem; }
+body .contact .button { min-width: min(22rem,100%); }
+body .footer-block__details-content a { text-underline-offset: .3em; }
+body .footer-block__details-content a:hover { color: var(--pz-rose); }
+@media(max-width:749px) {
+  .contact__button .button { width:100%; }
+  body .contact.page-width { margin-block:3rem; }
+}

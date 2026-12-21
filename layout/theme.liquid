@@ -319,6 +319,7 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+    {{ 'pz-fredoka.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {% style %}
       @font-face {
         font-family: 'PZ Fredoka';
