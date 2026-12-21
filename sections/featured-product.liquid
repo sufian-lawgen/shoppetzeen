@@ -8,7 +8,19 @@
 {% if section.settings.pz_showcase and placeholder %}
   <div class="pz-splash">
   <section class="pz pz-preview" id="pz-product-{{ section.id }}">
-    <div class="pz-bottle">{% render 'pz-art', bottle: true %}</div>
+    <div class="pz-bottle">{% if section.settings.pz_photo != blank %}
+      {{ section.settings.pz_photo | image_url: width: 1100 | image_tag: widths: '360, 480, 760, 1100', sizes: '(min-width: 1200px) 505px, (min-width: 750px) 43vw, 83vw', loading: 'eager', fetchpriority: 'high' }}
+    {% else %}
+      <img
+  class="pz-photo"
+  src="{{ 'pz-bubbles-760.webp' | asset_url }}"
+  srcset="{{ 'pz-bubbles-480.webp' | asset_url }} 480w, {{ 'pz-bubbles-760.webp' | asset_url }} 760w, {{ 'pz-bubbles-1100.webp' | asset_url }} 1100w"
+  sizes="(min-width: 1200px) 505px, (min-width: 750px) 43vw, min(83vw, 360px)"
+  width="1100" height="1100"
+  loading="eager" fetchpriority="high"
+  alt="Apricot cockapoo with bubbles on its head resting its paws on a pink bath"
+>
+    {% endif %}</div>
     <div>
       <span class="pz-label">{{ section.settings.pz_label | escape }}</span>
       <h2>{{ section.settings.pz_title | escape }}{% if section.settings.pz_accent != blank %} <span>{{ section.settings.pz_accent | escape }}</span>{% endif %}</h2>
@@ -17,7 +29,7 @@
         <a class="pz-link" href="{{ routes.root_url }}#pz-guide">Explore the bath guide &darr;</a>
         <a href="{{ routes.root_url }}#ContactForm">Ask us a question</a>
       </div>
-      {% if request.design_mode %}<p>Select a product in Featured product to enable shopping and replace this illustration.</p>{% endif %}
+      {% if request.design_mode %}<p>Select a product in Featured product to enable shopping and replace this photo.</p>{% endif %}
     </div>
   </section>
   <svg class="pz-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 18Q160 68 380 27T800 25T1200 29T1440 16V60H0Z"/></svg>
@@ -1424,6 +1436,7 @@
       "label": "t:sections.featured-product.settings.product.label"
     },
     {"type":"checkbox","id":"pz_showcase","label":"Show Petzenn preview when product is empty","default":false},
+    {"type":"image_picker","id":"pz_photo","label":"Bath time hero photo"},
     {"type":"text","id":"pz_label","label":"Preview category","default":"Dog shampoo"},
     {"type":"text","id":"pz_accent","label":"Highlighted phrase"},
     {"type":"text","id":"pz_title","label":"Preview title","default":"Dog shampoo"},
