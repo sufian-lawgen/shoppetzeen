@@ -77,3 +77,21 @@ body .pz-main .product__title h1 { font-size:clamp(3rem,3.8vw,5.2rem); line-heig
   .pz-story-photo { width:min(95%,38rem); margin:auto; }
   .pz-answers summary { font-size:1.8rem; }
 }
+
+pz-mobile-cart { display:none; }
+@media(max-width:749px) {
+  pz-mobile-cart:not([hidden]) {
+    position:fixed; bottom:0; inset-inline:0; z-index:4;
+    display:flex; gap:1.2rem; align-items:center; justify-content:space-between;
+    background:#282541; color:#fff; border-radius:2rem 2rem 0 0;
+    padding:1.2rem 1.6rem calc(1.2rem + env(safe-area-inset-bottom));
+    box-shadow:0 -4px 24px #24173220;
+  }
+  pz-mobile-cart strong,pz-mobile-cart small { display:block; line-height:1.4; }
+  pz-mobile-cart strong { font:700 1.8rem var(--pz-display); }
+  pz-mobile-cart small { font-size:1.3rem; }
+  pz-mobile-cart button { background:#ffb4cc; border:0; color:#281d39; border-radius:5rem; font:700 1.8rem var(--pz-display); min-height:4.8rem; padding:.8rem 1.4rem; flex:1; max-width:28rem; }
+  pz-mobile-cart button:disabled { opacity:.65; }
+  body:has(cart-drawer.active, .menu-opening, dialog[open], .product-media-modal[open]) pz-mobile-cart { display:none; }
+  html:has(pz-mobile-cart) { scroll-padding-bottom:9rem; }
+}

@@ -806,6 +806,16 @@
 </product-info>
 {% if pz_shampoo %}
   {% render 'pz-routine', festive: pz_season %}
+  {% if product.has_only_default_variant and section.settings.pz_mobile_cart %}
+    <pz-mobile-cart data-source="ProductSubmitButton-{{ section.id }}" hidden>
+      <div>
+        <strong>{{ product.selected_or_first_available_variant.price | money }} each</strong>
+        <small>Delivery extra</small>
+      </div>
+      <button type="button" aria-haspopup="dialog">{{ 'products.product.add_to_cart' | t }}<span></span></button>
+    </pz-mobile-cart>
+    <script src="{{ 'pz-mobile-cart.js' | asset_url }}" defer="defer"></script>
+  {% endif %}
 {% endif %}
 
 {% schema %}
@@ -2209,6 +2219,7 @@
     }
   ],
   "settings": [
+    {"type":"checkbox","id":"pz_mobile_cart","label":"Show sticky mobile Add to Cart","default":true},
     {"type":"checkbox","id":"pz_festive","label":"New Year styling through 7 January 2027","default":true},
     {
       "type": "checkbox",
