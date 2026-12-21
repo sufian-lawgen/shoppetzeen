@@ -80,3 +80,25 @@ body .footer .footer-block__details-content a:is(:hover,:focus-visible) { color:
   .footer .footer__content-bottom { flex-direction:column; }
   .footer .footer-block__details-content a { padding:.8rem 0; }
 }
+
+.footer .footer__newsletter .field { position:relative; display:flex; align-items:center; }
+.footer .footer__newsletter .field__input { height:5.2rem; padding-right:5.6rem; color:#282541; background:#fff; }
+.footer .footer__newsletter .field__label { left:1.8rem; color:#493f58; }
+.footer .footer__newsletter .field .newsletter-form__button {
+  position:absolute;
+  inset:50% .4rem auto auto;
+  transform:translateY(-50%);
+  display:grid;
+  place-items:center;
+  width:4.4rem;
+  height:4.4rem;
+  margin:0;
+  border:0;
+  border-radius:50%;
+  background:#ffb4cd;
+  color:#282541;
+  z-index:3;
+}
+.footer .footer__newsletter .newsletter-form__button .svg-wrapper { width:1.7rem; height:1.7rem; }
+.footer .footer__newsletter .field .newsletter-form__button:hover { background:#282541; color:#fff; }
+@media(max-width:380px) { .footer .footer-block__heading { font-size:1.7rem; } }
