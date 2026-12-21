@@ -1,0 +1,32 @@
+body .collection-hero,
+body .template-search__header {
+  background:linear-gradient(115deg,#fff3e4,#f8edff);
+  padding:clamp(2.5rem,4vw,4.5rem) 0;
+}
+body .collection-hero__inner { align-items:center; gap:2rem; }
+.pz-shop-dog { flex:0 0 29rem; }
+.pz-shop-dog img { width:100%; height:auto; display:block; border-radius:50% 50% 1.8rem 1.8rem; box-shadow:.7rem .7rem #ffb4cb; }
+body .collection-hero__title, body .template-search h1, .template-404 h1.title,
+body .cart-items .title, body cart-items h1.title, body .related-products__heading,
+body .collection--empty .title { font:700 clamp(3rem,4vw,5rem)/1.1 var(--pz-display); color:var(--pz-ink); letter-spacing:-.02em; }
+body .product-grid .card__heading { font:700 clamp(1.8rem,2vw,2.4rem)/1.15 var(--pz-display); color:var(--pz-ink); }
+body .product-grid .card__inner { border-radius:2rem; overflow:hidden; background:#fff5f8; }
+body .product-grid .price,body .product__info-container .price { color:#8c2952; font-weight:700; }
+body .quick-add__submit,body .collection--empty .button,body .template-404 .button {
+  --color-button:255,192,213;
+  --color-button-text:40,37,65;
+  --buttons-border-opacity:0;
+}
+body .template-404,.cart__warnings:has(.pz-art) { background:#fff6f0; border-radius:3rem; margin:4rem auto; padding:3rem 2rem; }
+body .template-404 { width:min(90%,95rem); }
+body .template-search__search .field,body .template-search__search .search__input { border-radius:4rem; }
+body .product__info-container .quantity { border-radius:3rem; background:#fff4f7; }
+body .product__info-container .product-form__submit { min-height:5.6rem; font-size:1.8rem; }
+body .cart-item__name { font-family:var(--pz-display); color:var(--pz-ink); }
+body .cart-item__image { border-radius:1.5rem; }
+body .product__info-container .product-form__input--pill input:checked + label { background:#282541; color:#fff; }
+@media(max-width:749px){
+  .pz-shop-dog { width:17.5rem; flex:auto; }
+  body .collection-hero__inner:has(.pz-shop-dog) { flex-direction:column-reverse; text-align:center; }
+  body .collection-hero__inner .collection-hero__title { margin:1rem auto; }
+}

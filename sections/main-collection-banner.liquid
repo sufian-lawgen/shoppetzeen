@@ -41,6 +41,18 @@
           height="{{ collection.image.height }}"
         >
       </div>
+    {% elsif collection.handle == 'all' %}
+      <div class="pz-shop-dog">
+        <img
+  class="pz-photo"
+  src="{{ 'pz-spaniel-760.webp' | asset_url }}"
+  srcset="{{ 'pz-spaniel-480.webp' | asset_url }} 480w, {{ 'pz-spaniel-760.webp' | asset_url }} 760w, {{ 'pz-spaniel-1100.webp' | asset_url }} 1100w"
+  sizes="(min-width:750px) 290px, 175px"
+  width="1100" height="1100"
+  loading="eager" fetchpriority="high"
+  alt="Spaniel in a pink bandana"
+>
+      </div>
     {%- endif -%}
   </div>
 </div>

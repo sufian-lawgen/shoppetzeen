@@ -329,6 +329,9 @@
       }
     {% endstyle %}
     {{ 'pz-store.css' | asset_url | stylesheet_tag }}
+    {% if request.page_type != 'index' %}
+      {{ 'pz-shopping.css' | asset_url | stylesheet_tag }}
+    {% endif %}
     {% if request.page_type == 'index' %}
       {{ 'pz-home.css' | asset_url | stylesheet_tag }}
       {{ 'pz-care.css' | asset_url | stylesheet_tag }}

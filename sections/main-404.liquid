@@ -11,6 +11,7 @@
 </style>
 
 <div class="template-404 page-width page-margin center">
+  {% render 'pz-companion' %}
   <p>
     {{ 'templates.404.subtext' | t }}
   </p>
@@ -20,4 +21,5 @@
   <a href="{{ routes.all_products_collection_url }}" class="button">
     {{ 'general.continue_shopping' | t }}
   </a>
+  <p><a class="link" href="{{ routes.root_url }}">Back to shopPetzenn</a></p>
 </div>

@@ -223,3 +223,12 @@ body .contact:has(.pz-contact-note) .button:hover { --color-button:137,42,80; }
   .pz-showroom { grid-template-columns:1fr; gap:2.6rem; margin:3rem auto; }
   .pz-photos { gap:.8rem; max-width:48rem; margin:auto; }
 }
+
+body .cart-drawer .drawer__inner { background:#fffbf6; color:var(--pz-ink); }
+body .cart-drawer .drawer__header { background:#fffbf6; }
+.cart-drawer__empty-content .pz-art, .cart__warnings .pz-art, .template-404 .pz-art {
+  width:min(62%,21rem); margin:auto; display:block;
+}
+body .cart__empty-text, body .cart-drawer .drawer__heading { font:700 clamp(2.5rem,3vw,3.6rem)/1.1 var(--pz-display); color:var(--pz-ink); }
+body .cart-drawer .cart__warnings .button, body .cart__warnings .button { --color-button:40,37,65; --color-button-text:255,255,255; }
+body .cart-drawer .drawer__footer { background:#fff2f6; padding:2rem; border-radius:2rem 2rem 0 0; }

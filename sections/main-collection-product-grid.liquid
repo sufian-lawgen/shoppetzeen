@@ -133,12 +133,17 @@
               <div class="title-wrapper center">
                 <h2 class="title title--primary">
                   {{ 'sections.collection_template.empty' | t -}}
+                  {% if collection.all_products_count > 0 %}
                   <br>
                   {{
                     'sections.collection_template.use_fewer_filters_html'
                     | t: link: collection.url, class: 'underlined-link link'
                   }}
+                  {% endif %}
                 </h2>
+                {% if collection.all_products_count == 0 %}
+                  <a class="button" href="{{ routes.root_url }}#pz-shampoo">Explore our shampoo</a>
+                {% endif %}
               </div>
             </div>
           {%- else -%}
