@@ -4,15 +4,17 @@
       "type": "featured-product",
       "settings": {
         "pz_showcase": true,
-        "pz_title": "Dog shampoo",
-        "pz_intro": "From muddy walks to the post-bath zoomies, make wash day a little easier with our four-step guide.",
+        "pz_title": "Muddy paws.",
+        "pz_intro": "Back from a muddy walk? Get the towels ready and follow our four easy steps for bath time.",
         "pz_gallery": true,
         "secondary_background": false,
         "media_size": "medium",
         "padding_top": 44,
         "padding_bottom": 44,
         "gallery_layout": "thumbnail_slider",
-        "mobile_thumbnails": "show"
+        "mobile_thumbnails": "show",
+        "pz_label": "Dog shampoo",
+        "pz_accent": "Cosy cuddles."
       },
       "blocks": {
         "title": {
@@ -171,7 +173,7 @@
       "disabled": false,
       "settings": {
         "mode": "faq",
-        "heading": "Frequently asked questions",
+        "heading": "Your bath time questions",
         "intro": "",
         "kicker": "Good to know",
         "button": "Ask a question",

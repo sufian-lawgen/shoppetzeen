@@ -6,19 +6,22 @@
 -%}
 
 {% if section.settings.pz_showcase and placeholder %}
+  <div class="pz-splash">
   <section class="pz pz-preview" id="pz-product-{{ section.id }}">
-    <div>{% render 'pz-art', bottle: true %}</div>
+    <div class="pz-bottle">{% render 'pz-art', bottle: true %}</div>
     <div>
-      <span class="pz-label">shopPetzenn &middot; Dog care</span>
-      <h2>{{ section.settings.pz_title | escape }}</h2>
+      <span class="pz-label">{{ section.settings.pz_label | escape }}</span>
+      <h2>{{ section.settings.pz_title | escape }}{% if section.settings.pz_accent != blank %} <span>{{ section.settings.pz_accent | escape }}</span>{% endif %}</h2>
       <p>{{ section.settings.pz_intro | escape }}</p>
       <div class="pz-actions">
-        <a class="pz-link" href="{{ routes.root_url }}#pz-guide">Bath guide &darr;</a>
+        <a class="pz-link" href="{{ routes.root_url }}#pz-guide">Explore the bath guide &darr;</a>
         <a href="{{ routes.root_url }}#ContactForm">Ask us a question</a>
       </div>
       {% if request.design_mode %}<p>Select a product in Featured product to enable shopping and replace this illustration.</p>{% endif %}
     </div>
   </section>
+  <svg class="pz-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 18Q160 68 380 27T800 25T1200 29T1440 16V60H0Z"/></svg>
+  </div>
 {% else %}
 <product-info
   data-section="{{ section.id }}"
@@ -1421,6 +1424,8 @@
       "label": "t:sections.featured-product.settings.product.label"
     },
     {"type":"checkbox","id":"pz_showcase","label":"Show Petzenn preview when product is empty","default":false},
+    {"type":"text","id":"pz_label","label":"Preview category","default":"Dog shampoo"},
+    {"type":"text","id":"pz_accent","label":"Highlighted phrase"},
     {"type":"text","id":"pz_title","label":"Preview title","default":"Dog shampoo"},
     {"type":"textarea","id":"pz_intro","label":"Preview introduction"},
     {"type":"checkbox","id":"pz_gallery","label":"Show full product gallery","default":false},
