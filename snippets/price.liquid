@@ -34,6 +34,10 @@
     assign money_price_max = price_max | money_with_currency
   endif
 
+  if request.page_type == 'product' and product.handle == 'shop-petzeen-organic-dog-shampoo-300ml' and cart.currency.iso_code == 'GBP'
+    assign money_price = price | money_without_trailing_zeros
+  endif
+
   if target == product and product.price_varies
     assign money_price = 'products.product.price.from_price_html' | t: price: money_price
   endif

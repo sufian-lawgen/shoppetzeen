@@ -95,3 +95,18 @@ pz-mobile-cart { display:none; }
   body:has(cart-drawer.active, .menu-opening, dialog[open], .product-media-modal[open]) pz-mobile-cart { display:none; }
   html:has(pz-mobile-cart) { scroll-padding-bottom:9rem; }
 }
+
+@media(max-width:749px) {
+  body product-info.pz-main { padding-top:1rem; }
+  .pz-main .product__info-container .product__title { margin:.4rem 0 1rem; }
+  .pz-main .product__info-container [id^="price-"] { gap:.8rem; margin-block:.6rem; }
+  .pz-main .price .price-item--sale { font-size:3.1rem; margin:0; }
+  .pz-main .price .price__sale s { font-size:1.55rem; margin:0; }
+  .pz-main .pz-saved { font-size:1.5rem; padding:.5rem 1rem; }
+  .pz-main .product-form__quantity { display:flex; align-items:center; gap:.5rem 1.6rem; flex-wrap:wrap; margin-block:1rem; }
+  .pz-main .product-form__quantity .quantity__label { margin:0; }
+  .pz-main .product-form__quantity .quantity__rules:empty { display:none; }
+  .pz-main .product__info-container .product-form { margin-top:1rem; }
+  .pz-main .product__media-wrapper .slider-mobile-gutter .product__media-list { margin-bottom:0; }
+  .pz-main .product__media-wrapper .thumbnail-slider { margin-block:0; }
+}

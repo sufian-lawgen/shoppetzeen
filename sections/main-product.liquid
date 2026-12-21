@@ -129,7 +129,8 @@
                   <div class="product__title" {% if pz_shampoo %}id="pz-buy"{% endif %} {{ block.shopify_attributes }}>
                     <h1>{{ product.title | escape }}</h1>
                     {% if pz_shampoo %}
-                      <p class="pz-lead">One hand on your dog, one on the pump. A little help for bath time after muddy walks.</p>
+                      {% capture pz_intro %}One hand on your dog, one on the pump. A little help for bath time after muddy walks.{% endcapture %}
+                      <p class="pz-lead small-hide">{{ pz_intro }}</p>
                     {% endif %}
                     <a href="{{ product.url }}" class="product__title">
                       <h2 class="h1">
@@ -543,6 +544,7 @@
                   -%}
                   {% if product.handle == 'shop-petzeen-organic-dog-shampoo-300ml' %}
                     {% render 'pz-delivery' %}
+                    <p class="pz-lead medium-hide large-up-hide">{{ pz_intro }}</p>
                     {% if shop.enabled_payment_types.size > 0 %}
                       <ul class="pz-payments" aria-label="Accepted payment methods" role="list">
                         {% for payment in shop.enabled_payment_types %}
