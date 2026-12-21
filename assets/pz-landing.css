@@ -1,0 +1,41 @@
+.pz-ribbon {
+  background:#fff1cc;
+  color:#452a3c;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap: .6rem 1.3rem;
+  font:700 1.65rem/1.25 var(--pz-display);
+  padding:1.1rem 1rem;
+}
+.pz-ribbon span { color:#946012; }
+.pz-ribbon a { color:#852347; text-underline-offset:.35rem; font-size:1.4rem; }
+body .pz-main { display:block; background:linear-gradient(175deg,#fff9f1 0%,#fff 62%); color:var(--pz-ink); }
+.pz-main .product__info-container .product__text.caption-with-letter-spacing { color:#8a2951; font-weight:700; }
+.pz-main .product__title { margin-block:1rem 1.6rem; }
+body .pz-main .product__title h1 { font-size:clamp(3rem,3.8vw,5.2rem); line-height:1.04; }
+.pz-main .pz-lead { font-size:1.65rem; line-height:1.5; margin:1.2rem 0 0; max-width:44ch; }
+.pz-main [id^="price-"] { display:flex; flex-wrap:wrap; align-items:center; gap:1.2rem; }
+.pz-main .price .price__container { margin:0; }
+.pz-main .price__badge-sale { display:none!important; }
+.pz-main .price--on-sale .price__sale { display:flex; flex-wrap:wrap; align-items:center; gap:.9rem; }
+.pz-main .price .price-item--sale { order:-1; font:700 3.6rem/1.1 var(--pz-display); color:#8c244b; }
+.pz-main .price .price__sale s { font-size:1.85rem; color:#675969; }
+.pz-saved { background:#c5efe4; color:#134937; font:700 1.65rem var(--pz-display); padding:.65rem 1.4rem; border-radius:4rem; }
+.pz-main .product__info-container .product-form { margin:1.6rem 0 0; }
+.pz-main .quantity { border-radius:4rem; }
+.pz-main .quantity:after,.pz-main .quantity:before { border-radius:inherit; }
+.pz-main .product__media-container,.pz-main .product-media-container { border:1px solid #f4e0e6; }
+.pz-main .thumbnail[aria-current] { box-shadow:0 0 0 2px #a03760; border-color:transparent; }
+.pz-main .product__media-wrapper .thumbnail-list { padding: .5rem; }
+.pz-main .product__media-wrapper .thumbnail-list__item { max-width:10rem; }
+.pz-main .shopify-payment-button { margin-top:1rem; }
+.pz-main .product__info-container .pz-delivery { margin-block:1.2rem; }
+@media(max-width:749px){
+  .pz-main .product__media-wrapper .product-media-container.media-type-image { max-width:min(100%,42svh); margin-inline:auto; }
+  .pz-main .product__media-wrapper .thumbnail-list__item { max-width:6.5rem; }
+  .pz-main .product__media-wrapper .thumbnail-list { justify-content:safe center; }
+  .pz-ribbon { font-size:1.45rem; gap:.65rem; }
+  .pz-main .pz-lead { font-size:1.5rem; }
+}

@@ -1,6 +1,26 @@
+{% liquid
+  assign pz_shampoo = false
+  assign pz_season = false
+  if product.handle == 'shop-petzeen-organic-dog-shampoo-300ml'
+    assign pz_shampoo = true
+    assign pz_day = 'now' | date: '%Y%m%d' | plus: 0
+    if section.settings.pz_festive and pz_day >= 20261201 and pz_day < 20270108
+      assign pz_season = true
+    endif
+  endif
+%}
+{% if pz_shampoo %}
+  {{ 'pz-landing.css' | asset_url | stylesheet_tag }}
+  {% if pz_season %}
+    <div class="pz-ribbon">
+      <span aria-hidden="true">✦</span> New Year, fresh paws <span aria-hidden="true">✦</span>
+      <a href="#pz-routine">Bath guide</a>
+    </div>
+  {% endif %}
+{% endif %}
 <product-info
   id="MainProduct-{{ section.id }}"
-  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
+  class="{% if pz_shampoo %}pz-main {% endif %}section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="true"
@@ -106,8 +126,11 @@
                     {{- block.settings.text -}}
                   </p>
                 {%- when 'title' -%}
-                  <div class="product__title" {{ block.shopify_attributes }}>
+                  <div class="product__title" {% if pz_shampoo %}id="pz-buy"{% endif %} {{ block.shopify_attributes }}>
                     <h1>{{ product.title | escape }}</h1>
+                    {% if pz_shampoo %}
+                      <p class="pz-lead">One hand on your dog, one on the pump. A little help for bath time after muddy walks.</p>
+                    {% endif %}
                     <a href="{{ product.url }}" class="product__title">
                       <h2 class="h1">
                         {{ product.title | escape }}
@@ -122,6 +145,12 @@
                       show_badges: true,
                       price_class: 'price--large'
                     -%}
+                    {% if pz_shampoo %}
+                      {% assign pz_variant = product.selected_or_first_available_variant %}
+                      {% if pz_variant.available and pz_variant.compare_at_price > pz_variant.price %}
+                        <span class="pz-saved">Save {{ pz_variant.compare_at_price | minus: pz_variant.price | money_without_trailing_zeros }}</span>
+                      {% endif %}
+                    {% endif %}
                   </div>
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
@@ -202,9 +231,16 @@
                   </p>
                 {%- when 'description' -%}
                   {%- if product.description != blank -%}
-                    <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                      {{ product.description }}
-                    </div>
+                    {% if pz_shampoo %}
+                      <details class="pz-info" {{ block.shopify_attributes }}>
+                        <summary>About the shampoo</summary>
+                        <div class="rte">{{ product.description }}</div>
+                      </details>
+                    {% else %}
+                      <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                        {{ product.description }}
+                      </div>
+                    {% endif %}
                   {%- endif -%}
                   {% render 'pz-product-details', product: product %}
                 {%- when 'sku' -%}
@@ -2163,6 +2199,7 @@
     }
   ],
   "settings": [
+    {"type":"checkbox","id":"pz_festive","label":"New Year styling through 7 January 2027","default":true},
     {
       "type": "checkbox",
       "id": "enable_sticky_info",
