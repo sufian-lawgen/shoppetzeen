@@ -6,7 +6,39 @@
     <p>{{ section.settings.copy | escape }}</p>
     {% assign shampoo = all_products['shop-petzeen-organic-dog-shampoo-300ml'] %}
     {% if shampoo != blank and shampoo.published_at != blank %}
-      <a class="pz-link" href="{{ shampoo.url }}">View shampoo</a>
+      {% assign choice = shampoo.selected_or_first_available_variant %}
+      <div class="pz-offer-row">
+        <strong>{{ choice.price | money }}</strong>
+        {% if choice.compare_at_price > choice.price %}
+          <s>{{ choice.compare_at_price | money }}</s>
+          <span>Save {{ choice.compare_at_price | minus: choice.price | money_without_trailing_zeros }}</span>
+        {% endif %}
+      </div>
+      {% if shampoo.has_only_default_variant %}
+        <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+        {% assign form_id = 'PzPurchase-' | append: section.id %}
+        <product-form class="product-form pz-purchase" data-section-id="{{ section.id }}">
+          <div class="product-form__error-message-wrapper" role="alert" hidden>
+            <span class="product-form__error-message"></span>
+          </div>
+          {% form 'product', shampoo, id: form_id, class: 'form', data-type: 'add-to-cart-form' %}
+            <input type="hidden" name="id" value="{{ choice.id }}">
+            <div class="pz-purchase-row">
+              <quantity-input class="quantity">
+                <button type="button" class="quantity__button" name="minus" aria-label="Decrease quantity">{{ 'icon-minus.svg' | inline_asset_content }}</button>
+                <input class="quantity__input" type="number" name="quantity" min="{{ choice.quantity_rule.min }}" data-min="{{ choice.quantity_rule.min }}" step="{{ choice.quantity_rule.increment }}" value="{{ choice.quantity_rule.min }}" {% if choice.quantity_rule.max %}max="{{ choice.quantity_rule.max }}"{% endif %} aria-label="Quantity" required>
+                <button type="button" class="quantity__button" name="plus" aria-label="Increase quantity">{{ 'icon-plus.svg' | inline_asset_content }}</button>
+              </quantity-input>
+              <button type="submit" name="add" class="product-form__submit button button--primary" {% unless choice.available %}disabled{% endunless %}>
+                <span>{% if choice.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+                {% render 'loading-spinner' %}
+              </button>
+            </div>
+          {% endform %}
+        </product-form>
+      {% endif %}
+      {% render 'pz-delivery' %}
+      <a class="pz-view-product" href="{{ shampoo.url }}">View product details &rarr;</a>
     {% else %}
       <a class="pz-link" href="#ContactForm">Ask about the shampoo</a>
     {% endif %}

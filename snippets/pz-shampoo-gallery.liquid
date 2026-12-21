@@ -14,7 +14,7 @@
     <label for="{{ photo_id }}">
       <img src="{{ 'pz-shampoo-' | append: colour | append: '-thumb.webp' | asset_url }}" width="160" height="160" alt="{{ names[forloop.index0] }}" loading="lazy">
     </label>
-    <div class="pz-slide">
+    <a class="pz-slide" href="{{ 'pz-shampoo-' | append: colour | append: '-full.webp' | asset_url }}" target="_blank" rel="noopener" aria-label="Open larger photo: {{ names[forloop.index0] }}">
       <img
         src="{{ 'pz-shampoo-' | append: colour | append: '-full.webp' | asset_url }}"
         srcset="{{ 'pz-shampoo-' | append: colour | append: '-small.webp' | asset_url }} 520w, {{ 'pz-shampoo-' | append: colour | append: '-full.webp' | asset_url }} {% if colour == 'home' %}645{% else %}1200{% endif %}w"
@@ -24,6 +24,6 @@
         alt="Shop Petzeen Organic Dog Shampoo, 300 ml pump bottle. {{ names[forloop.index0] }}"
         {% if forloop.first and is_home != true %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
       >
-    </div>
+    </a>
   {% endfor %}
 </fieldset>

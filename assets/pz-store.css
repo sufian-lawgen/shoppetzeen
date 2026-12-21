@@ -232,3 +232,35 @@ body .cart-drawer .drawer__header { background:#fffbf6; }
 body .cart__empty-text, body .cart-drawer .drawer__heading { font:700 clamp(2.5rem,3vw,3.6rem)/1.1 var(--pz-display); color:var(--pz-ink); }
 body .cart-drawer .cart__warnings .button, body .cart__warnings .button { --color-button:40,37,65; --color-button-text:255,255,255; }
 body .cart-drawer .drawer__footer { background:#fff2f6; padding:2rem; border-radius:2rem 2rem 0 0; }
+
+.pz-offer-row { display:flex; flex-wrap:wrap; align-items:center; gap:1.2rem; margin-block:1.6rem; }
+.pz-offer-row strong { color:#8c244b; font:700 3.6rem/1 var(--pz-display); }
+.pz-offer-row s { color:#675b68; font-size:2rem; }
+.pz-offer-row span { background:#d1f3e9; color:#174d43; font:700 1.65rem var(--pz-display); border-radius:3rem; padding:.7rem 1.4rem; }
+.pz-purchase-row { display:flex; flex-wrap:wrap; align-items:stretch; gap:1.2rem; }
+.pz-purchase-row .quantity { background:#fff2f6; border-radius:3rem; width:14rem; min-height:5.6rem; }
+.pz-purchase-row .quantity__button svg { width:1.2rem; }
+.pz-purchase-row .quantity:after { border-radius:3rem; box-shadow:0 0 0 1px #e8c3ce; }
+.pz-purchase-row .product-form__submit { flex:1 1 15rem; margin:0; }
+body .pz-purchase-row .button,body .product__info-container .product-form__submit {
+  --color-button:255,166,193;
+  --color-button-text:43,25,47;
+  font:700 1.9rem var(--pz-display);
+  min-height:5.6rem;
+  border-radius:4rem;
+}
+body .pz-purchase-row .button:hover,body .product__info-container .product-form__submit:hover { --color-button:40,37,65; --color-button-text:255,255,255; }
+body p.pz-delivery { display:flex; align-items:center; gap:.8rem; font-size:1.4rem; line-height:1.4; margin:1.4rem 0; color:#49405a; }
+.pz-delivery svg { flex:none; }
+.pz-view-product { color:#8a244c; text-underline-offset:.4rem; font-weight:700; }
+.pz-purchase .product-form__error-message-wrapper:not([hidden]) { padding:1rem; color:#842347; }
+@media(max-width:375px){.pz-purchase-row .button{flex-basis:100%;}}
+
+.pz-slide { position:relative; cursor:zoom-in; }
+.pz-slide::after { content:'+'; position:absolute; top:1rem; right:1rem; background:white; color:#282541; border:1px solid #eadce4; width:3.8rem; height:3.8rem; border-radius:50%; display:grid; place-items:center; font-size:2.5rem; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .pz-slide img { transition:transform .3s ease; }
+  .pz-slide:hover img { transform:scale(1.18); }
+}
+.pz-purchase .quantity__button svg { pointer-events:none; }
+.pz-purchase .quantity__input { min-width:0; }
