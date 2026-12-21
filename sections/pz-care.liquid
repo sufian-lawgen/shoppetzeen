@@ -15,7 +15,7 @@
       {% if cfg.kicker != blank %}<span class="pz-kicker">{{ cfg.kicker | escape }}</span>{% endif %}
       {% if cfg.heading != blank %}<h2>{{ cfg.heading | escape }}</h2>{% endif %}
       {% if cfg.intro != blank %}<p>{{ cfg.intro | escape }}</p>{% endif %}
-      {% if mode == 'guide' %}<ol>{% endif %}
+      {% if mode == 'guide' %}<ol role="list">{% endif %}
       {% for block in section.blocks %}
         {% case mode %}
           {% when 'faq', 'benefits' %}
@@ -24,7 +24,7 @@
               <p>{{ block.settings.body | escape | newline_to_br }}</p>
             </details>
           {% when 'guide' %}
-            <li {{ block.shopify_attributes }}><strong>{{ block.settings.title | escape }}</strong><p>{{ block.settings.body | escape }}</p></li>
+            <li {{ block.shopify_attributes }}><span class="pz-step" aria-hidden="true">{{ forloop.index }}</span><strong>{{ block.settings.title | escape }}</strong><p>{{ block.settings.body | escape }}</p></li>
           {% else %}
             <figure {{ block.shopify_attributes }}><blockquote>{{ block.settings.body | escape }}</blockquote><figcaption>{{ block.settings.title | escape }}</figcaption></figure>
         {% endcase %}
@@ -32,6 +32,9 @@
       {% if mode == 'guide' %}</ol>{% endif %}
       {% if cfg.button != blank and cfg.url != blank %}<a class="pz-link" href="{{ cfg.url | escape }}">{{ cfg.button | escape }}</a>{% endif %}
     </div>
+    {% if mode == 'guide' %}
+      <div class="pz-bath-art">
+    {% endif %}
     {% if cfg.image != blank %}
       {{ cfg.image | image_url: width: 1320 | image_tag: widths: '320, 480, 660, 880, 1080, 1320', sizes: '(min-width: 1100px) 500px, (min-width: 750px) 44vw, 90vw', loading: loading }}
     {% elsif mode == 'guide' %}
@@ -41,6 +44,7 @@
     {% elsif mode == 'offer' %}
       {% render 'pz-art', bottle: true %}
     {% endif %}
+    {% if mode == 'guide' %}</div>{% endif %}
   </div>
 </div>
 {% schema %}
