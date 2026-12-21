@@ -207,10 +207,18 @@
         "entry1",
         "entry2"
       ]
+    },
+    "spotlight": {
+      "type": "pz-shampoo",
+      "settings": {
+        "title": "Organic Dog Shampoo",
+        "copy": "Meet our 300 ml pump bottle. Choose a photo for a closer look, or get in touch with a question about the shampoo."
+      }
     }
   },
   "order": [
     "shampoo",
+    "spotlight",
     "care",
     "guide",
     "offer",

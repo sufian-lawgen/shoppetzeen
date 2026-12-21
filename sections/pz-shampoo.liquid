@@ -1,0 +1,24 @@
+<section class="pz-showroom" id="pz-shampoo">
+  {% render 'pz-shampoo-gallery', is_home: true %}
+  <div>
+    <span class="pz-kicker">Shop Petzeen &middot; 300 ml</span>
+    <h2>{{ section.settings.title | escape }}</h2>
+    <p>{{ section.settings.copy | escape }}</p>
+    {% assign shampoo = all_products['shop-petzeen-organic-dog-shampoo-300ml'] %}
+    {% if shampoo != blank and shampoo.published_at != blank %}
+      <a class="pz-link" href="{{ shampoo.url }}">View shampoo</a>
+    {% else %}
+      <a class="pz-link" href="#ContactForm">Ask about the shampoo</a>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name":"Shampoo spotlight",
+  "settings":[
+    {"type":"text","id":"title","label":"Heading","default":"Organic Dog Shampoo"},
+    {"type":"textarea","id":"copy","label":"Description","default":"A 300 ml pump bottle for bath day. Take a closer look at the bottle or ask us a question."}
+  ],
+  "presets":[{"name":"Shampoo spotlight"}]
+}
+{% endschema %}
