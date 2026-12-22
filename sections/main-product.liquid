@@ -129,7 +129,7 @@
                   <div class="product__title" {% if pz_shampoo %}id="pz-buy"{% endif %} {{ block.shopify_attributes }}>
                     <h1>{{ product.title | escape }}</h1>
                     {% if pz_shampoo %}
-                      {% capture pz_intro %}One hand on your dog, one on the pump. A little help for bath time after muddy walks.{% endcapture %}
+                      {% capture pz_intro %}Keep one hand on your dog and use the other to pump the shampoo. Handy after a muddy walk.{% endcapture %}
                       <p class="pz-lead small-hide">{{ pz_intro }}</p>
                     {% endif %}
                     <a href="{{ product.url }}" class="product__title">
