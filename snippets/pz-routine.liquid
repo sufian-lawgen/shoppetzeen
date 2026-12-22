@@ -55,13 +55,14 @@
     </div>
   </section>
   <section class="pz-answers">
-    <div>
+    <div class="pz-question-intro">
       <span class="pz-kicker">Before you order</span>
       <h2>Questions about the shampoo?</h2>
       <a href="{{ routes.root_url }}#ContactForm">Ask shopPetzenn &rarr;</a>
+      <img class="pz-lifestyle" src="{{ 'pz-shampoo-mint-small.webp' | asset_url }}" width="520" height="520" loading="lazy" alt="Shop Petzeen shampoo on a bathroom counter">
     </div>
-    <div>
-      <details><summary>What comes in my order?</summary><p>Each unit is one 300 ml pump bottle of Shop Petzeen Organic Dog Shampoo. The photos show the same product in different settings.</p></details>
+    <div class="pz-questions">
+      <details open><summary>What comes in my order?</summary><p>Each unit is one 300 ml pump bottle of Shop Petzeen Organic Dog Shampoo. The photos show the same product in different settings.</p></details>
       <details><summary>Can I use it on a puppy?</summary><p>Check the bottle for a minimum age. If you are unsure, contact us with your puppy’s age before using the shampoo.</p></details>
       <details><summary>Where can I check the ingredients?</summary>
         {% if product.metafields.custom.ingredients.value != blank %}
@@ -74,6 +75,7 @@
       {% if shop.refund_policy.body != blank %}
         <details><summary>How do returns work?</summary><p>Check our <a href="{{ shop.refund_policy.url }}">returns policy</a> for eligibility and instructions.</p></details>
       {% endif %}
+      <a class="pz-back-buy" href="#pz-buy">Back to the shampoo ↑</a>
     </div>
   </section>
 </div>

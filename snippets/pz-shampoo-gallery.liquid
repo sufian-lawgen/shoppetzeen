@@ -1,9 +1,9 @@
 {% liquid
-  assign colours = 'white,blue,home,pink' | split: ','
-  assign names = 'White background|Blue background|Beside folded towels|Pink background' | split: '|'
+  assign colours = 'white,blue,mint,pink' | split: ','
+  assign names = 'White background|Blue background|Mint bathroom with pink towels|Pink background' | split: '|'
   if is_home
-    assign colours = 'pink,white,blue,home' | split: ','
-    assign names = 'Pink background|White background|Blue background|Beside folded towels' | split: '|'
+    assign colours = 'pink,white,blue,mint' | split: ','
+    assign names = 'Pink background|White background|Blue background|Mint bathroom with pink towels' | split: '|'
   endif
 %}
 <fieldset class="pz-photos">
@@ -17,10 +17,10 @@
     <a class="pz-slide" href="{{ 'pz-shampoo-' | append: colour | append: '-full.webp' | asset_url }}" target="_blank" rel="noopener" aria-label="Open larger photo: {{ names[forloop.index0] }}">
       <img
         src="{{ 'pz-shampoo-' | append: colour | append: '-full.webp' | asset_url }}"
-        srcset="{{ 'pz-shampoo-' | append: colour | append: '-small.webp' | asset_url }} 520w, {{ 'pz-shampoo-' | append: colour | append: '-full.webp' | asset_url }} {% if colour == 'home' %}645{% else %}1200{% endif %}w"
+        srcset="{{ 'pz-shampoo-' | append: colour | append: '-small.webp' | asset_url }} 520w, {{ 'pz-shampoo-' | append: colour | append: '-full.webp' | asset_url }} 1200w"
         sizes="(min-width:1200px) 520px, (min-width:750px) 44vw, 90vw"
-        width="{% if colour == 'home' %}645{% else %}1200{% endif %}"
-        height="{% if colour == 'home' %}865{% else %}1200{% endif %}"
+        width="1200"
+        height="1200"
         alt="Shop Petzeen Organic Dog Shampoo, 300 ml pump bottle. {{ names[forloop.index0] }}"
         {% if forloop.first and is_home != true %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
       >
